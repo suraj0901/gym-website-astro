@@ -1,0 +1,119 @@
+backend:
+  name: git-gateway
+  branch: main
+  commit_messages:
+    create: "Create {{collection}} «{{slug}}»"
+    update: "Update {{collection}} «{{slug}}»"
+    delete: "Delete {{collection}} «{{slug}}»"
+    uploadMedia: "Upload «{{path}}»"
+    deleteMedia: "Delete «{{path}}»"
+
+# Enable local backend for testing (remove for production)
+local_backend: true
+
+media_folder: "public/images/uploads"
+public_folder: "/images/uploads"
+
+collections:
+  - name: "pages"
+    label: "Pages"
+    files:
+      - label: "Home Page"
+        name: "home"
+        file: "src/content/pages/home.md"
+        fields:
+          - { label: "Title", name: "title", widget: "string" }
+          - { label: "Hero Title", name: "heroTitle", widget: "string" }
+          - { label: "Hero Subtitle", name: "heroSubtitle", widget: "text" }
+          - { label: "Hero Image", name: "heroImage", widget: "image" }
+          - { label: "About Section", name: "aboutSection", widget: "markdown" }
+          - { label: "Featured Classes", name: "featuredClasses", widget: "list", fields: [{label: "Class ID", name: "classId", widget: "relation", collection: "classes", value_field: "slug", search_fields: ["title"]}] }
+          
+      - label: "About Page"
+        name: "about"
+        file: "src/content/pages/about.md"
+        fields:
+          - { label: "Title", name: "title", widget: "string" }
+          - { label: "Content", name: "content", widget: "markdown" }
+          - { label: "Mission Statement", name: "mission", widget: "text" }
+          - label: "Team"
+            name: "team"
+            widget: "list"
+            fields:
+              - { label: "Name", name: "name", widget: "string" }
+              - { label: "Role", name: "role", widget: "string" }
+              - { label: "Bio", name: "bio", widget: "text" }
+              - { label: "Image", name: "image", widget: "image", required: false }
+
+  - name: "classes"
+    label: "Classes"
+    folder: "src/content/classes"
+    create: true
+    slug: "{{slug}}"
+    fields:
+      - { label: "Title", name: "title", widget: "string" }
+      - { label: "Description", name: "description", widget: "markdown" }
+      - { label: "Short Description", name: "excerpt", widget: "string" }
+      - { label: "Image", name: "image", widget: "image" }
+      - { label: "Schedule", name: "schedule", widget: "list", fields: [
+          { label: "Day", name: "day", widget: "select", options: ["Monday", "Tuesday", "Wednesday", "Thursday", "Friday", "Saturday", "Sunday"] },
+          { label: "Time", name: "time", widget: "string" },
+          { label: "Duration", name: "duration", widget: "string" },
+          { label: "Trainer", name: "trainer", widget: "relation", collection: "trainers", value_field: "slug", search_fields: ["name"] }
+        ]}
+      - { label: "Difficulty", name: "difficulty", widget: "select", options: ["Beginner", "Intermediate", "Advanced", "All Levels"] }
+      - { label: "Max Participants", name: "maxParticipants", widget: "number", value_type: "int" }
+      - { label: "Price", name: "price", widget: "string" }
+
+  - name: "trainers"
+    label: "Trainers"
+    folder: "src/content/trainers"
+    create: true
+    slug: "{{slug}}"
+    fields:
+      - { label: "Name", name: "name", widget: "string" }
+      - { label: "Role", name: "role", widget: "string" }
+      - { label: "Bio", name: "bio", widget: "markdown" }
+      - { label: "Image", name: "image", widget: "image" }
+      - { label: "Specialties", name: "specialties", widget: "list", field: {label: "Specialty", name: "specialty", widget: "string"} }
+      - label: "Certifications"
+        name: "certifications"
+        widget: "list"
+        fields:
+          - { label: "Name", name: "name", widget: "string" }
+          - { label: "Issuing Organization", name: "organization", widget: "string" }
+          - { label: "Year", name: "year", widget: "number" }
+      - label: "Contact"
+        name: "contact"
+        widget: "object"
+        fields:
+          - { label: "Email", name: "email", widget: "string", required: false }
+          - { label: "Phone", name: "phone", widget: "string", required: false }
+          - { label: "Instagram", name: "instagram", widget: "string", required: false }
+
+  - name: "announcements"
+    label: "Announcements"
+    folder: "src/content/announcements"
+    create: true
+    slug: "{{slug}}"
+    fields:
+      - { label: "Title", name: "title", widget: "string" }
+      - { label: "Content", name: "content", widget: "markdown" }
+      - { label: "Publish Date", name: "date", widget: "datetime" }
+      - { label: "Featured", name: "featured", widget: "boolean", default: false }
+      - { label: "Expiration Date", name: "expires", widget: "datetime", required: false }
+
+  - name: "pricing"
+    label: "Pricing Plans"
+    folder: "src/content/pricing"
+    create: true
+    slug: "{{slug}}"
+    fields:
+      - { label: "Plan Name", name: "title", widget: "string" }
+      - { label: "Price", name: "price", widget: "string" }
+      - { label: "Description", name: "description", widget: "text" }
+      - label: "Features"
+        name: "features"
+        widget: "list"
+        field: {label: "Feature", name: "feature", widget: "string"}
+      - { label: "Popular", name: "popular", widget: "boolean", default: false }
