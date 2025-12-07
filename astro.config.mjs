@@ -6,5 +6,5 @@ export default defineConfig({
   output: 'static',
   adapter: netlify(),
   integrations: [react()],
-//   site: 'https://your-gym-site.netlify.app',
+  site: 'https://unity-fitness.netlify.app/',
 });

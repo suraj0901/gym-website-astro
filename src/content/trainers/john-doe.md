@@ -24,3 +24,5 @@ bio: |
   John believes that fitness should be accessible to everyone, regardless of 
   experience level. He's passionate about helping clients build confidence 
   in and out of the gym.
+
+---
